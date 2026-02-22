@@ -1,2 +1,61 @@
-# aws-cost-optimization-automation
-Automation to identify and remove unused AWS EBS snapshots for cloud cost optimization.
+# AWS Cost Optimization Automation
+
+## Overview
+
+This project provides an automated solution for identifying and removing unused Amazon EBS snapshots to optimize cloud storage costs. The automation is designed to run in a serverless environment and can be scheduled to execute periodically.
+
+The solution demonstrates cloud resource lifecycle management, operational automation, and cost optimization practices commonly used in production environments.
+
+## Objectives
+
+* Reduce unnecessary AWS storage costs
+* Eliminate manual intervention in snapshot cleanup
+* Improve operational efficiency through automation
+* Provide a scalable and maintainable serverless solution
+
+## High-Level Architecture
+
+The automation can be deployed as an AWS Lambda function triggered by a scheduled event.
+
+Workflow:
+
+1. Retrieve all snapshots owned by the account
+2. Identify snapshots associated with inactive or missing volumes
+3. Delete orphaned snapshots
+4. Log execution details for monitoring and auditing
+
+## Key Design Considerations
+
+* Idempotent execution to avoid unintended deletions
+* Exception handling for missing resources
+* Compatibility with serverless runtime environments
+* Minimal operational overhead
+* Extensibility for notification and monitoring integrations
+
+## Technology Stack
+
+* Python
+* AWS Lambda
+* Amazon EC2
+* Boto3 SDK
+
+## Repository Structure
+
+```
+src/        Application source code
+docs/       Architecture and design documentation
+tests/      Test cases
+```
+
+## Future Enhancements
+
+* CloudWatch monitoring and metrics
+* SNS or Slack notifications
+* Dry-run safety mode
+* Infrastructure as Code deployment
+* Automated testing pipeline
+
+## Author
+
+Gayathri Ravi
+
