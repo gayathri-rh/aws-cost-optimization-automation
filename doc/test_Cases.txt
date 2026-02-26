@@ -1,1 +1,133 @@
+# Test Cases – AWS EBS Snapshot Cost Optimization
 
+This document lists functional, negative, and validation test cases
+for the AWS Lambda–based EBS snapshot cleanup automation.
+
+---
+
+## Functional Test Cases
+
+### TC-01: Lambda Manual Invocation
+**Description:** Verify Lambda executes successfully when triggered manually  
+**Steps:**
+1. Trigger Lambda using a manual test event
+2. Observe execution logs in CloudWatch
+
+**Expected Result:**
+- Lambda completes execution without errors
+- Logs show successful completion
+
+**Screenshot"
+
+
+---
+
+### TC-02: Snapshot Without VolumeId
+**Description:** Delete snapshots that are not associated with any volume  
+**Steps:**
+1. Identify snapshot with missing `VolumeId`
+2. Run Lambda
+
+**Expected Result:**
+- Snapshot is deleted
+- Log message confirms deletion reason
+
+---
+
+### TC-03: Snapshot With Volume Not Attached
+**Description:** Delete snapshot whose volume exists but is not attached  
+**Steps:**
+1. Ensure a volume is in `available` state
+2. Snapshot exists for that volume
+3. Execute Lambda
+
+**Expected Result:**
+- Snapshot is deleted
+- Log confirms volume not attached
+
+---
+
+### TC-04: Snapshot With Attached Volume
+**Description:** Preserve snapshot if volume is attached  
+**Steps:**
+1. Attach volume to an EC2 instance
+2. Execute Lambda
+
+**Expected Result:**
+- Snapshot is NOT deleted
+- Lambda completes without modifying snapshot
+
+---
+
+### TC-05: Snapshot With Deleted Volume
+**Description:** Delete snapshot whose volume no longer exists  
+**Steps:**
+1. Delete volume but keep snapshot
+2. Execute Lambda
+
+**Expected Result:**
+- Lambda catches `InvalidVolume.NotFound`
+- Snapshot is deleted safely
+
+---
+
+## Error Handling & Negative Test Cases
+
+### TC-06: Lambda Timeout
+**Description:** Handle initial Lambda timeout during execution  
+**Steps:**
+1. Execute Lambda with low timeout (3 seconds)
+
+**Expected Result:**
+- Lambda times out
+- Execution failure observed
+
+**Resolution:**
+- Timeout increased
+- Issue resolved
+
+---
+
+### TC-07: Missing IAM Permission – DescribeInstances
+**Description:** Verify behavior when IAM permission is missing  
+**Steps:**
+1. Remove `ec2:DescribeInstances` from IAM role
+2. Execute Lambda
+
+**Expected Result:**
+- Lambda fails with `UnauthorizedOperation`
+- Error logged clearly
+
+---
+
+### TC-08: IAM Permissions Corrected
+**Description:** Validate Lambda after fixing IAM permissions  
+**Steps:**
+1. Attach correct EC2 permissions
+2. Execute Lambda again
+
+**Expected Result:**
+- Lambda executes successfully
+- No authorization errors
+
+---
+
+## Validation & Evidence Mapping
+
+| Test Case | Description | Evidence |
+|---------|------------|----------|
+| TC-01 | Manual Lambda execution | Execution Proof – Success Screenshot |
+| TC-06 | Lambda timeout | Execution Proof – Timeout Screenshot |
+| TC-07 | IAM Unauthorized error | Execution Proof – IAM Error Screenshot |
+| TC-08 | Permission fix success | Execution Proof – Successful Run |
+| TC-03 | Snapshot cleanup | EC2 Dashboard Before/After |
+
+---
+
+
+## Conclusion
+These test cases validate:
+- Correct deletion logic
+- Safe handling of AWS errors
+- Real-world execution reliability
+- Cost optimization without impacting active resources
