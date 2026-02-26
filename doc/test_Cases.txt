@@ -16,10 +16,6 @@ for the AWS Lambda–based EBS snapshot cleanup automation.
 **Expected Result:**
 - Lambda completes execution without errors
 - Logs show successful completion
-
-**Screenshot"
-
-
 ---
 
 ### TC-02: Snapshot Without VolumeId
