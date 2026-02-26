@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
   EB[EventBridge Schedule\nDaily or Manual Trigger] --> L[AWS Lambda\nPython 3.10\nEBS Snapshot Cleanup]
 
