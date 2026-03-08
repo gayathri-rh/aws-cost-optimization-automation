@@ -1,11 +1,28 @@
 ```mermaid
 flowchart TD
-  EB[EventBridge Schedule\nDaily or Manual Trigger] --> L[AWS Lambda\nPython 3.10\nEBS Snapshot Cleanup]
 
-  L --> EC2API[AWS EC2 API via boto3\nDescribeSnapshots\nDescribeInstances\nDescribeVolumes\nDeleteSnapshot]
+A[EventBridge<br>Scheduled Daily / Manual Trigger]
 
-  EC2API --> SNAP[EBS Snapshots\nOwner self]
-  EC2API --> INST[EC2 Instances\nFilter running]
-  EC2API --> VOL[EBS Volumes\nAttachments check]
+B[AWS Lambda<br>Python 3.10<br>EBS Snapshot Cleanup Function]
 
-  L --> CW[CloudWatch Logs\nprint output]
+C[Snapshot Filtering Logic<br>• Retention Policy (30 days)<br>• Tag Protection (DoNotDelete)<br>• Dry Run Validation]
+
+D[AWS EC2 API via boto3<br>DescribeSnapshots<br>DescribeInstances<br>DescribeVolumes<br>DeleteSnapshot]
+
+E[EBS Snapshots<br>Owner = self]
+
+F[EC2 Instances<br>Filter Running]
+
+G[EBS Volumes<br>Attachment Check]
+
+H[CloudWatch Logs<br>Execution Output]
+
+A --> B
+B --> C
+C --> D
+
+D --> E
+D --> F
+D --> G
+
+B --> H
