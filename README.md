@@ -42,16 +42,18 @@ Workflow:
 ## Repository Structure
 
 ```
-src/        Application source code
-docs/       Architecture and design documentation
-tests/      Test cases
+src/             Application source code
+screenshots/     Lists project output
+architecture.md  The basic architecture flow
+decision_Flow.md The Logic flow
+requirements.txt Necessary library to run the source code
+test_cases.txt   Test-cases
 ```
 
 ## Future Enhancements
 
 * CloudWatch monitoring and metrics
 * SNS or Slack notifications
-* Dry-run safety mode
 * Infrastructure as Code deployment
 * Automated testing pipeline
 
