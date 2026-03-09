@@ -43,12 +43,31 @@ Workflow:
 
 ```
 src/             Application source code
-screenshots/     Lists project output
-architecture.md  The basic architecture flow
-decision_Flow.md The Logic flow
+screenshots/     Project output snaps
+architecture.md/  The basic architecture flow
+decision_Flow.md/ The Logic flow
 requirements.txt Necessary library to run the source code
 test_cases.txt   Test-cases
 ```
+## Project Output
+
+This section demonstrates the execution and results of the AWS EBS Snapshot Cleanup Automation project.
+
+### 1. Lambda Execution
+The Lambda function starts execution to identify and clean up unused EBS snapshots.
+
+### 2. Timeout Error
+Shows an example of a Lambda timeout error during execution, highlighting edge case handling.
+
+### 3. Policy Error
+Demonstrates what happens when the Lambda function lacks necessary permissions.
+
+### 4. Policy Creation
+Shows the IAM policy creation step that resolves permission issues for Lambda execution.
+
+### 5. Running Instance
+Confirms the Lambda function running successfully with proper permissions.
+
 
 ## Future Enhancements
 
