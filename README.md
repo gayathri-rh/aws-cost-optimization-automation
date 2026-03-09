@@ -63,7 +63,7 @@ Shows an example of a Lambda timeout error during execution, highlighting edge c
 Demonstrates what happens when the Lambda function lacks necessary permissions.
 
 ### 4. Policy Creation
-Shows the IAM policy creation step that resolves permission issues for Lambda execution.
+Shows the Policy creation step that resolves permission issues for Lambda execution.
 
 ### 5. Running Instance
 Confirms the Lambda function running successfully with proper permissions.
